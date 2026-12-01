@@ -13,9 +13,9 @@ tags:
 
 At iBestuur's AI & Overheid conference on November 12, the Dutch Data Protection Authority (Autoriteit Persoonsgegevens, AP) said something striking about code. Software written largely with AI tools such as Claude Code "can itself count as an AI system", [iBestuur reports](https://ibestuur.nl/data-en-ai/toepassingen/ap-meer-systemen-vallen-onder-de-ai-verordening) about the presentation (in Dutch; the translations here are mine). Even if it is just a web form. If your IT department leans on such tools, then according to the AP almost everything it produces quickly becomes AI.
 
-My first reaction was that this is a category error. A highway built with an asphalt paver is not a vehicle, and the A2 does not need an annual vehicle inspection. But I don't get off that easily. [Arnoud Engelfriet](https://lnkd.in/p/eQWnxSE3), tech lawyer at ICTRecht, finds the conclusion against the spirit of the AI Act and added: "cannot find legal reasoning". So here is an attempt by a non-lawyer. I'll start with three words.
+My first reaction was that this is a category error. A highway built with an asphalt paver is not a vehicle, and the A2 does not need an annual vehicle inspection. But I don't get off that easily. [Arnoud Engelfriet](https://lnkd.in/p/eQWnxSE3), tech lawyer at ICTRecht, finds the conclusion against the spirit of the AI Act and added: "cannot find legal reasoning". So here is an attempt by a non-lawyer. I'll start where I think the confusion starts.
 
-## Three words
+## Where the confusion starts
 
 Training is looking for a pattern in data. What comes out is called a model: a decision tree with thresholds, for example, or a language model. Output is what the model produces when you then use it: input goes in and a decision comes out, or a text, or a piece of code.
 
@@ -68,7 +68,7 @@ Training is looking for a pattern in data. What comes out is called a model: a d
 </svg>
 </figure>
 
-So there are two steps. Engineers call only the second step inference. Recital 12 of the AI Act counts both as the "capability to infer": obtaining outputs, and deriving models or algorithms from data. That is where the confusion starts.
+So there are two steps. Engineers call only the second step inference. Recital 12 of the AI Act counts both as the "capability to infer": obtaining outputs, and deriving models or algorithms from data. One word for two steps.
 
 ## What the AI Act says
 

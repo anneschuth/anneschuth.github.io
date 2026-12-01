@@ -14,9 +14,9 @@ tags:
 
 Op het congres AI & Overheid van iBestuur, op 12 november, zei de Autoriteit Persoonsgegevens iets opvallends over code. Software die grotendeels met AI-tools zoals Claude Code is geschreven "kan zelf als AI-systeem gelden", [schrijft iBestuur](https://ibestuur.nl/data-en-ai/toepassingen/ap-meer-systemen-vallen-onder-de-ai-verordening) over de presentatie. Ook als het gewoon een webformulier is. Leunt je IT-afdeling op zulke tools, dan is volgens de AP bijna alles wat eruit komt al snel AI.
 
-Mijn eerste reactie was dat dit een categorisatiefout is. Een snelweg die met een asfalteermachine is aangelegd is geen voertuig, en de A2 hoeft niet naar de APK. Maar zo makkelijk kom ik er niet vanaf. [Arnoud Engelfriet](https://lnkd.in/p/eQWnxSE3), techjurist bij ICTRecht, vindt de conclusie in strijd met de geest van de verordening en schreef erbij: "cannot find legal reasoning". Dus hier een poging van een niet-jurist. Ik begin bij drie woorden.
+Mijn eerste reactie was dat dit een categorisatiefout is. Een snelweg die met een asfalteermachine is aangelegd is geen voertuig, en de A2 hoeft niet naar de APK. Maar zo makkelijk kom ik er niet vanaf. [Arnoud Engelfriet](https://lnkd.in/p/eQWnxSE3), techjurist bij ICTRecht, vindt de conclusie in strijd met de geest van de verordening en schreef erbij: "cannot find legal reasoning". Dus hier een poging van een niet-jurist. Ik begin waar volgens mij de verwarring begint.
 
-## Drie woorden
+## Waar de verwarring begint
 
 Trainen is in data naar een patroon zoeken. Wat daaruit komt heet een model: een beslisboom met drempelwaarden bijvoorbeeld, of een taalmodel. Output is wat het model oplevert als je het daarna gebruikt: er gaat input in en er komt een beslissing uit, of een tekst, of een stuk code.
 
@@ -69,7 +69,7 @@ Trainen is in data naar een patroon zoeken. Wat daaruit komt heet een model: een
 </svg>
 </figure>
 
-Er zijn dus twee stappen. Technici noemen alleen de tweede stap inferentie. Overweging 12 van de verordening rekent ze allebei tot het "inferentievermogen": het verkrijgen van output, en het afleiden van modellen of algoritmen uit data. Daar begint de verwarring.
+Er zijn dus twee stappen. Technici noemen alleen de tweede stap inferentie. Overweging 12 van de verordening rekent ze allebei tot het "inferentievermogen": het verkrijgen van output, en het afleiden van modellen of algoritmen uit data. Eén woord voor twee stappen.
 
 ## Wat de verordening zegt
 
