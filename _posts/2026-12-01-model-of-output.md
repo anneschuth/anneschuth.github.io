@@ -1,5 +1,5 @@
 ---
-title: "Model of output"
+title: "Kan sporen van AI bevatten"
 date: '2026-12-01T22:00:00+01:00'
 author: Anne
 layout: post
