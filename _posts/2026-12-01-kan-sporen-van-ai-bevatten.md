@@ -4,6 +4,9 @@ date: '2026-12-01T22:00:00+01:00'
 author: Anne
 layout: post
 lang: nl
+translation: /en/2026/12/01/may-contain-traces-of-ai/
+redirect_from:
+  - /2026/12/01/model-of-output.html
 tags:
   - '2026'
   - 'ai'
