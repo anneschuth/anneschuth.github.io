@@ -68,7 +68,7 @@ Training is looking for a pattern in data. What comes out is called a model: a d
 </svg>
 </figure>
 
-So there are two steps. Engineers call only the second step inference. Recital 12 of the AI Act counts both as the "capability to infer": obtaining outputs, and deriving models or algorithms from data. One word for two steps.
+So there are two steps. Engineers call only the second step inference. Recital 12 of the AI Act counts both as the "capability to infer": obtaining outputs, and deriving models or algorithms from data. That is where the confusion starts.
 
 ## What the AI Act says
 

@@ -69,7 +69,7 @@ Trainen is in data naar een patroon zoeken. Wat daaruit komt heet een model: een
 </svg>
 </figure>
 
-Er zijn dus twee stappen. Technici noemen alleen de tweede stap inferentie. Overweging 12 van de verordening rekent ze allebei tot het "inferentievermogen": het verkrijgen van output, en het afleiden van modellen of algoritmen uit data. Eén woord voor twee stappen.
+Er zijn dus twee stappen. Technici noemen alleen de tweede stap inferentie. Overweging 12 van de verordening rekent ze allebei tot het "inferentievermogen": het verkrijgen van output, en het afleiden van modellen of algoritmen uit data. Daar begint de verwarring.
 
 ## Wat de verordening zegt
 
