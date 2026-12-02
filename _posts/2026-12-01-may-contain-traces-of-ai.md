@@ -3,6 +3,7 @@ title: "May contain traces of AI"
 date: '2026-12-01T22:00:00+01:00'
 author: Anne
 layout: post
+published: false
 lang: en
 permalink: /en/2026/12/01/may-contain-traces-of-ai/
 translation: /2026/12/01/kan-sporen-van-ai-bevatten.html
