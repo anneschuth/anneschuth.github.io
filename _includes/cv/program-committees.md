@@ -1,4 +1,9 @@
 {%- assign h = include.heading | default: "###" -%}
+{{ h }} ICAIL (2026-2027)
+
+- PC member [ICAIL 2027](https://iaail.org/)
+- PC member [AIOG2026](https://aiog.net/) AI & Open Government Workshop, co-located with ICAIL 2026
+
 {{ h }} SIGIR (2015-2023)
 
 - PC member [SIGIR2023](https://sigir.org/sigir2023/) Tutorials
@@ -40,7 +45,6 @@
 
 {{ h }} Other PC Roles
 
-- PC member [AIOG2026](https://aiog.net/) AI & Open Government Workshop, co-located with ICAIL 2026
 - PC member [ORSUM2023](https://orsum.org/2023/)
 - PC member [CIKM2015](http://www.cikm-2015.org/)
 - PC member NTCIR-12 [EVIA2016](http://research.nii.ac.jp/ntcir/evia2016/index.html) Workshop
