@@ -2,9 +2,11 @@
 author: "Anne Schuth and Eelco Hotting"
 booktitle: "Legal Knowledge and Information Systems: JURIX 2026, the Thirty-ninth Annual Conference"
 date: "2026-12-09"
+doi: "10.3233/FAIA261432"
 key: schuth2026testing
 keywords: "formalization of legislation, test oracle, explanatory memorandum, acceptance testing, mutation testing, large language models, rules as code"
 layout: publication
+pages: "657-668"
 pdf: /assets/schuth-hotting-jurix2026.pdf
 publisher: "IOS Press"
 selected: true
@@ -33,4 +35,4 @@ parameter moves, and they rarely touch the open norms where the concretizations 
 record of how a statute becomes executable rules: the specification file the Council of State asked for in 2021,
 maintained with the law and layered with the policy rules and judgments that carry what a memorandum cannot.
 
-Accepted for publication in the proceedings of JURIX 2026. The PDF is the camera-ready version.
+Published in the proceedings of JURIX 2026 (Frontiers in Artificial Intelligence and Applications 436, IOS Press), open access under CC BY-NC 4.0. The PDF is the published version.
