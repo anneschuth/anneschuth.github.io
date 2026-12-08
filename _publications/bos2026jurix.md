@@ -2,6 +2,7 @@
 author: "Floortje Bos and Anne Schuth and Jieying Chen"
 booktitle: "Legal Knowledge and Information Systems: JURIX 2026, the Thirty-ninth Annual Conference"
 date: "2026-12-09"
+doi: "10.3233/FAIA261381"
 key: bos2026jurix
 keywords: "rules as code, large language models, explainable AI"
 layout: publication
@@ -12,6 +13,7 @@ type: inproceedings
 year: "2026"
 shield: conference-JURIX-blue
 student: bos-floortje
+pages: "101-113"
 pdf: /assets/bos-schuth-chen-jurix2026.pdf
 repo: https://github.com/Bosfloortje/machine-law-thesis-flora
 ---
@@ -31,5 +33,5 @@ considered legally correct by experts. The findings suggest that structured
 representations of deterministic legal reasoning can support legally faithful and citizen-focused explanations of
 automated government decisions. The source code is published.
 
-Accepted for publication in the proceedings of JURIX 2026. The PDF is the camera-ready version. This is the full paper
+Published in the proceedings of JURIX 2026 (Frontiers in Artificial Intelligence and Applications 436, IOS Press), open access under CC BY-NC 4.0. The PDF is the published version. This is the full paper
 based on Floortje's MSc thesis; the [thesis abstract](/publications/bos2026from) appeared at BNAIC/BeNeLearn 2026.
