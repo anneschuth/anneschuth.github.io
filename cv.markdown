@@ -331,7 +331,7 @@ A curated selection from my [full talks list](/talks/).
 
 {% for talk in year_group.items %}
 
-- [{{ talk.title }}]({{ talk.url }}){% if talk.venue %}. *{{ talk.venue }}*{% endif %}{% if talk.location %}. {{ talk.location }}{% endif %}. *{{ talk.date | date: "%b %-d" }}*.
+- [{{ talk.title | replace: '|', '&#124;' }}]({{ talk.url }}){% if talk.venue %}. *{{ talk.venue | replace: '|', '&#124;' }}*{% endif %}{% if talk.location %}. {{ talk.location | replace: '|', '&#124;' }}{% endif %}. *{{ talk.date | date: "%b %-d" }}*.
 {% endfor %}
 {% endfor %}
 
@@ -367,7 +367,7 @@ see [publications](/publications/) for the full list.
 
 {% for pub in year_group.items %}
 
-- {{ pub.author | replace: "Anne Schuth", "**Anne Schuth**" }}. [{{ pub.title }}]({{ pub.url }}). {% if pub.booktitle %}In {{ pub.booktitle }}, {% endif %}{% if pub.journal %}In {{ pub.journal }}, {% endif %}{{ pub.year }}.{% if pub.citations and pub.citations > 0 and pub.scholar_url %} <span class="cv-citations">[{{ pub.citations }} citations]({{ pub.scholar_url }})</span>{% endif %}
+- {{ pub.author | replace: "Anne Schuth", "**Anne Schuth**" }}. [{{ pub.title | replace: '|', '&#124;' }}]({{ pub.url }}). {% if pub.booktitle %}In {{ pub.booktitle | replace: '|', '&#124;' }}, {% endif %}{% if pub.journal %}In {{ pub.journal | replace: '|', '&#124;' }}, {% endif %}{{ pub.year }}.{% if pub.citations and pub.citations > 0 and pub.scholar_url %} <span class="cv-citations">[{{ pub.citations }} citations]({{ pub.scholar_url }})</span>{% endif %}
 {% endfor %}
 {% endfor %}
 
