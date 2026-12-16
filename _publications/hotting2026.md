@@ -13,7 +13,7 @@ type: misc
 year: "2026"
 shield: report-Zenodo-yellow
 repo: https://github.com/NederlandseDigitaleDienst/regelrecht
-citations: 0
+citations: 2
 scholar_url: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Y3ahb_wAAAAJ&pagesize=100&citation_for_view=Y3ahb_wAAAAJ:2VqYfGB8ITEC"
 ---
 
