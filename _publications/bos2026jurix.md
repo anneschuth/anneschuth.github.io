@@ -16,6 +16,8 @@ student: bos-floortje
 pages: "101-113"
 pdf: /assets/bos-schuth-chen-jurix2026.pdf
 repo: https://github.com/Bosfloortje/machine-law-thesis-flora
+citations: 0
+scholar_url: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Y3ahb_wAAAAJ&pagesize=100&citation_for_view=Y3ahb_wAAAAJ:OTTXONDVkokC"
 ---
 
 Governments increasingly use automated decision-making systems to apply legislation in domains such as social benefits,
