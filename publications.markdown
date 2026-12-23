@@ -10,7 +10,7 @@ have received {{ site.data.scholar_stats.total_citations }} citations; my h-inde
 
 See also my publication profiles at [google scholar](http://scholar.google.nl/citations?user=Y3ahb_wAAAAJ&hl=en)
 and [dblp](http://www.dblp.org/search/index.php#query=author:anne_schuth:).
-See also: [Talks](/talks/) &middot; [Thesis](/thesis/) &middot; [Teaching](/teaching/) &middot; [Press](/press/)
+See also: [Talks](/talks/) &middot; [Thesis](/thesis/) &middot; [Teaching](/teaching/) &middot; [Students](/students/) &middot; [Press](/press/)
 
 {% assign publications = site.publications | sort: "date" | reverse %}
 {% for pub in publications %}
@@ -46,8 +46,8 @@ Find talks that reference this publication
 {%- comment -%}Get the most recent talk if multiple found{%- endcomment -%}
 {%- assign first_talk = related_talks | sort: "date" | reverse | first -%}
 
-![{{pub.shield}}](https://img.shields.io/badge/{{pub.shield}}) {{ pub.author | replace: "Anne Schuth", "**Anne Schuth**" }}. [{{ pub.title }}.]({{ pub.url }}) {% if pub.booktitle %}In {{ pub.booktitle }}, {% endif %}{% if
-pub.journal %}In {{ pub.journal }}, {% endif %}{{ pub.year}}.{% if
+![{{pub.shield}}](https://img.shields.io/badge/{{pub.shield}}) {{ pub.author | replace: "Anne Schuth", "**Anne Schuth**" }}. [{{ pub.title | replace: '|', '&#124;' }}.]({{ pub.url }}) {% if pub.booktitle %}In {{ pub.booktitle | replace: '|', '&#124;' }}, {% endif %}{% if
+pub.journal %}In {{ pub.journal | replace: '|', '&#124;' }}, {% endif %}{{ pub.year}}.{% if
 pub.pdf %}&nbsp;[<i class="fa fa-file-pdf-o"></i>]({{pub.pdf}}){% endif %}{% if
 pub.repo %}&nbsp;[<i class="fa fa-github"></i>]({{pub.repo}}){% endif %}{% if
 pub.bitbucket %}&nbsp;[<i class="fa fa-bitbucket"></i>]({{pub.bitbucket}}){% endif %}{% if

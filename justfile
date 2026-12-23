@@ -17,7 +17,8 @@ build:
 check:
     uv run pre-commit run --all-files
 
-# Regenerate the CV PDF and thumbnail
+# Render the CV PDF and thumbnail into assets/ for a local preview. Both files
+# are gitignored; the ones on the live site are built by .github/workflows/deploy.yml.
 cv:
     #!/usr/bin/env bash
     set -euo pipefail
@@ -29,9 +30,11 @@ cv:
     fi
     uv run python generate_cv_pdf.py
 
-# Sync citation counts from Google Scholar
-scholar:
-    uv run pre-commit run --hook-stage manual update-citations
+# Sync citation counts from Google Scholar. Local only: Google answers GitHub
+# runners with HTTP 403. Review the diff, then open a PR. Pass --citations-only
+# to skip the PDF hunt and the creation of missing entries.
+scholar *ARGS:
+    uv run python fetch_scholar_data.py {{ARGS}}
 
 # Regenerate the Wardley map image
 wardley:

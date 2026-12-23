@@ -3,6 +3,7 @@
 Fetch citation data from Google Scholar profile and update publications.
 """
 
+import argparse
 import requests
 import re
 import time
@@ -11,14 +12,14 @@ from pathlib import Path
 from urllib.parse import urljoin
 from bs4 import BeautifulSoup
 
-# Try to import PyPDF2 for PDF text extraction
+# Try to import pypdf for PDF text extraction
 try:
-    import PyPDF2
-    HAS_PYPDF2 = True
+    import pypdf
+    HAS_PYPDF = True
 except ImportError:
-    print("⚠️  PyPDF2 not available - PDF abstract extraction disabled")
-    print("   Install with: pip install PyPDF2")
-    HAS_PYPDF2 = False
+    print("⚠️  pypdf not available - PDF abstract extraction disabled")
+    print("   Install with: uv sync --group scholar")
+    HAS_PYPDF = False
 
 def fetch_scholar_profile(user_id="Y3ahb_wAAAAJ"):
     """Fetch all publications and profile stats from Google Scholar profile."""
@@ -119,6 +120,11 @@ def normalize_title(title):
     normalized = re.sub(r'[^\w\s]', ' ', title.lower())
     normalized = ' '.join(normalized.split())
     return normalized
+
+def scholar_id(text):
+    """Return the citation_for_view id in a Scholar URL or frontmatter, or None."""
+    match = re.search(r'citation_for_view=([^&"\s]+)', text or "")
+    return match.group(1) if match else None
 
 def find_best_match(pub_title, scholar_publications):
     """Find the best matching publication from Scholar data."""
@@ -328,12 +334,12 @@ def download_pdf(pdf_url, filename):
 
 def extract_abstract_from_pdf(pdf_path):
     """Extract abstract from PDF file."""
-    if not HAS_PYPDF2:
+    if not HAS_PYPDF:
         return None
 
     try:
         with open(pdf_path, 'rb') as file:
-            pdf_reader = PyPDF2.PdfReader(file)
+            pdf_reader = pypdf.PdfReader(file)
 
             # Try to extract text from first few pages (abstracts are usually early)
             text = ""
@@ -665,8 +671,25 @@ def save_profile_stats(stats):
         print(f"Error saving profile stats: {e}")
         return False
 
+def parse_args():
+    parser = argparse.ArgumentParser(
+        description="Sync citation counts (and optionally PDFs and new entries) from Google Scholar."
+    )
+    parser.add_argument(
+        "--citations-only",
+        action="store_true",
+        help=(
+            "only refresh _data/scholar_stats.yml and the citations/scholar_url fields of "
+            "existing publications; do not download PDFs or create new publication files. "
+            "One request to Scholar."
+        ),
+    )
+    return parser.parse_args()
+
+
 def main():
     """Main function."""
+    args = parse_args()
     print("🎓 GOOGLE SCHOLAR DATA FETCHER")
     print("=" * 50)
 
@@ -705,6 +728,17 @@ def main():
     pdf_downloaded_count = 0
     local_titles = []
 
+    # A file whose scholar_url names an entry on the profile is matched by that id,
+    # and that entry is off limits for title matching. Otherwise a similar title
+    # (a thesis abstract and the full paper, say) steals another file's entry.
+    scholar_by_id = {scholar_id(p['scholar_url']): p for p in scholar_pubs}
+    claimed_ids = set()
+    for pub_file in publication_files:
+        pinned = scholar_id(pub_file.read_text(encoding='utf-8'))
+        if pinned in scholar_by_id:
+            claimed_ids.add(pinned)
+    unclaimed_pubs = [p for p in scholar_pubs if scholar_id(p['scholar_url']) not in claimed_ids]
+
     # First pass: update existing publications
     for i, pub_file in enumerate(publication_files):
         print(f"\n[{i+1}/{len(publication_files)}] {pub_file.name}")
@@ -728,7 +762,11 @@ def main():
             continue
 
         # Find matching Scholar publication
-        match, score = find_best_match(local_title, scholar_pubs)
+        match = scholar_by_id.get(scholar_id(content))
+        if match:
+            score = 1.0
+        else:
+            match, score = find_best_match(local_title, unclaimed_pubs)
 
         if match:
             print(f"  ✅ Matched (score: {score:.2f}): {match['title'][:50]}...")
@@ -747,7 +785,7 @@ def main():
                     content = f.read()
 
                 # Check if it already has a PDF
-                if 'pdf:' not in content:
+                if 'pdf:' not in content and not args.citations_only:
                     print("  📄 No PDF found, searching for one...")
 
                     # Fetch detailed page to look for PDF
@@ -812,13 +850,19 @@ def main():
         else:
             print("  ⚠️  No good match found")
 
+    if args.citations_only:
+        print("\n🎉 COMPLETED (citations only)")
+        print(f"Matched: {matched_count}/{len(publication_files)}")
+        print(f"Updated: {updated_count}")
+        return 0
+
     # Second pass: find missing publications and create them
     print("\n🔍 FINDING MISSING PUBLICATIONS")
     missing_pubs = []
 
     for scholar_pub in scholar_pubs:
         # Check if this Scholar publication exists locally
-        found = False
+        found = scholar_id(scholar_pub['scholar_url']) in claimed_ids
 
         # Strategy 1: Check against local titles using bidirectional matching
         for local_title in local_titles:

@@ -42,7 +42,7 @@ layout: default
         <h2>Supervised Student</h2>
         <p>
             <a href="{{ student.url }}"><i class="fa fa-user"></i> {{ student.name }}</a><br>
-            <em>{{ student.degree }}</em>{% if student.years %}, {{ student.years }}{% endif %}
+            <em>{{ student.role }}</em>{% if student.institution %}, {{ student.institution }}{% endif %}{% if student.years %}, {{ student.years }}{% endif %}
         </p>
         {% endif %}
     {% endif %}
@@ -59,12 +59,12 @@ layout: default
         {% endfor %}
         </p>
     {% endif %}
-    {% assign related_software = site.software | where_exp: "s", "s.publications contains page.key" | sort: "order" %}
-    {% if related_software.size > 0 %}
-        <h2>Related Software</h2>
+    {% assign related_projects = site.projects | where_exp: "s", "s.publications contains page.key" | sort: "order" %}
+    {% if related_projects.size > 0 %}
+        <h2>Related Projects</h2>
         <p>
-        {% for sw in related_software %}
-            <a href="/software/#{{ sw.slug }}"><i class="fa fa-code"></i> {{ sw.title }}</a>
+        {% for sw in related_projects %}
+            <a href="/projects/#{{ sw.slug }}"><i class="fa fa-code"></i> {{ sw.title }}</a>
             {%- if sw.summary %} &mdash; {{ sw.summary }}{% endif %}
             <br>
         {% endfor %}
@@ -77,7 +77,8 @@ layout: default
   author = { {{-page.author-}} },
   year = { {{-page.year-}} }{% if page.booktitle %},
   booktitle = { {{-page.booktitle-}} }{% endif %}{% if page.journal %},
-  journal = { {{-page.journal-}} }{% endif %}{% if page.doi %},
+  journal = { {{-page.journal-}} }{% endif %}{% if page.pages %},
+  pages = { {{-page.pages-}} }{% endif %}{% if page.doi %},
   doi = { {{-page.doi-}} }{% endif %}
 }</pre>
 </div>

@@ -1,8 +1,9 @@
 ---
 name: Tom Sweers
-degree: MSc CS at the Radboud University Nijmegen
+role: MSc CS student
+institution: Radboud University Nijmegen
 years: 2019-2020
-host_company: DPG Media
+host_organisation: DPG Media
 topic: Timing Push
 co_supervisors: [Lucas de Haas]
 layout: student

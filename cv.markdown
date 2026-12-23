@@ -20,9 +20,10 @@ permalink: /cv/
 </div>
 
 I work on AI and Engineering for the Dutch Government, currently as Staff Engineer
-at the Nederlandse Digitale Dienst, where I primarily work on
+at the [Nederlandse Digitale Dienst](https://digitaledienst.overheid.nl), where I work on
 [RegelRecht](https://regelrecht.rijks.app), an exploration into machine-executable
-legislation. I also run [Axolotl Systems](https://axolotl.systems), where I provide
+legislation, and on platform engineering and AI-assisted coding. I am also part of
+the founding team that is setting up the organization. I also run [Axolotl Systems](https://axolotl.systems), where I provide
 ML engineering and platform consulting services one day per week alongside my
 government work, including working as ML Engineer at [Ditto](http://ditto.care/).
 I hold a [PhD](/publications/schuth-phd-thesis-2016) from the University of Amsterdam
@@ -40,10 +41,11 @@ my h-index is {{ site.data.scholar_stats.h_index }}.
 
 *The Hague, The Netherlands*<br>
 **Staff Engineer** (Jul 2026 -- present)<br>
-Staff Engineer at the Nederlandse Digitale Dienst, primarily working
+Staff Engineer at the [Nederlandse Digitale Dienst](https://digitaledienst.overheid.nl), working
 on [RegelRecht](https://regelrecht.rijks.app), an exploration into machine-executable
 legislation that aims to achieve transparent, unambiguous, and consistent execution
-of laws.
+of laws. Also working on platform engineering and AI-assisted coding. Member of the
+founding team that is setting up the Nederlandse Digitale Dienst.
 
 #### Bureau Architectuur Digitale Overheid (BADO)
 
@@ -62,7 +64,7 @@ Grew and supported the [AI Validation Team](https://minbzk.github.io/ai-validati
 at the Digital Society Department, NL Ministry of the Interior and Kingdom
 Relations (BZK). A team of about seven engineers, plus product and UX, focused on
 building software for AI validation, including the
-[Algorithm Management Toolkit](/software/#algorithm-management-toolkit-amt).
+[Algorithm Management Toolkit](/projects/#algorithm-management-toolkit-amt).
 
 ### Industry
 
@@ -127,7 +129,7 @@ could explore journalism.
 *Informatics Institute, University of Amsterdam, The Netherlands*<br>
 Research Topic: Online Learning to Rank for Information Retrieval. Studied how
 search engines can learn from their users to improve their results. Built the
-[Lerot](/software/#lerot-an-online-learning-to-rank-framework) framework.
+[Lerot](/projects/#lerot-an-online-learning-to-rank-framework) framework.
 Supervised by prof. dr. Maarten de Rijke and dr. Shimon Whiteson.
 
 **Software Engineer** (2010--2011)<br>
@@ -215,9 +217,7 @@ cited over 90 times.
 *VWO, St Michael College, Zaandam (2000--2003)*<br>
 *Vrije School, Adriaan Roland Holstschool, Bergen (1997--2000)*
 
-## Teaching
-
-### Student Supervision
+## Student Supervision
 
 I (co-)supervised the following students and trainees.
 
@@ -226,12 +226,15 @@ I (co-)supervised the following students and trainees.
 {% for student in sorted_students %}
 {% assign student_key = student.path | split: "/" | last | replace: ".md", "" %}
 {% assign student_pubs = site.publications | where: "student", student_key %}
+{% comment %}Preprints carry neither booktitle nor journal; collecting the venues first keeps them out of the list instead of leaving a dangling separator.{% endcomment %}
+{% capture student_venues %}{% for pub in student_pubs %}{% if pub.booktitle %}{{ pub.booktitle | remove: "Proceedings of " | remove: "Proceedings of the " }}|{% elsif pub.journal %}{{ pub.journal }}|{% endif %}{% endfor %}{% endcapture %}
+{% assign student_venues = student_venues | split: "|" %}
 <dt>{{ student.years }}</dt>
-<dd><a href="{{ student.url }}">{{ student.name }}</a>{% if student.degree %}, {{ student.degree }}{% if student.institution %} at {{ student.institution }}{% endif %}{% endif %}{% if student.host_company %} (internship at {{ student.host_company }}){% endif %}{% if student.topic %}. {{ student.topic }}{% endif %}{% if student.co_supervisors %}. Co-supervised with {{ student.co_supervisors | join: ', ' }}{% endif %}{% if student_pubs.size > 0 %}. Published at {% for pub in student_pubs %}{% if pub.booktitle %}{{ pub.booktitle | remove: "Proceedings of " | remove: "Proceedings of the " }}{% elsif pub.journal %}{{ pub.journal }}{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}{% endif %}.</dd>
+<dd><a href="{{ student.url }}">{{ student.name }}</a>{% if student.role %}, {{ student.role }}{% if student.institution %}, {{ student.institution }}{% endif %}{% endif %}{% if student.host_organisation %} (hosted at {{ student.host_organisation }}){% endif %}{% if student.topic %}. {% if student.topic_url %}<a href="{{ student.topic_url }}">{{ student.topic }}</a>{% else %}{{ student.topic }}{% endif %}{% endif %}{% if student.co_supervisors %}. Co-supervised with {% for person in student.co_supervisors %}{% assign person_url = site.data.people[person] %}{% if person_url %}<a href="{{ person_url }}">{{ person }}</a>{% else %}{{ person }}{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}{% endif %}{% if student_venues.size > 0 %}. Published at {{ student_venues | join: ", " }}{% endif %}.</dd>
 {% endfor %}
 </dl>
 
-### Courses and Tutorials
+## Teaching
 
 #### LiLa 2016: ECIR 2016 Tutorial
 
@@ -328,7 +331,7 @@ A curated selection from my [full talks list](/talks/).
 
 {% for talk in year_group.items %}
 
-- [{{ talk.title }}]({{ talk.url }}){% if talk.venue %}. *{{ talk.venue }}*{% endif %}{% if talk.location %}. {{ talk.location }}{% endif %}. *{{ talk.date | date: "%b %-d" }}*.
+- [{{ talk.title | replace: '|', '&#124;' }}]({{ talk.url }}){% if talk.venue %}. *{{ talk.venue | replace: '|', '&#124;' }}*{% endif %}{% if talk.location %}. {{ talk.location | replace: '|', '&#124;' }}{% endif %}. *{{ talk.date | date: "%b %-d" }}*.
 {% endfor %}
 {% endfor %}
 
@@ -364,7 +367,7 @@ see [publications](/publications/) for the full list.
 
 {% for pub in year_group.items %}
 
-- {{ pub.author | replace: "Anne Schuth", "**Anne Schuth**" }}. [{{ pub.title }}]({{ pub.url }}). {% if pub.booktitle %}In {{ pub.booktitle }}, {% endif %}{% if pub.journal %}In {{ pub.journal }}, {% endif %}{{ pub.year }}.{% if pub.citations and pub.citations > 0 and pub.scholar_url %} <span class="cv-citations">[{{ pub.citations }} citations]({{ pub.scholar_url }})</span>{% endif %}
+- {{ pub.author | replace: "Anne Schuth", "**Anne Schuth**" }}. [{{ pub.title | replace: '|', '&#124;' }}]({{ pub.url }}). {% if pub.booktitle %}In {{ pub.booktitle | replace: '|', '&#124;' }}, {% endif %}{% if pub.journal %}In {{ pub.journal | replace: '|', '&#124;' }}, {% endif %}{{ pub.year }}.{% if pub.citations and pub.citations > 0 and pub.scholar_url %} <span class="cv-citations">[{{ pub.citations }} citations]({{ pub.scholar_url }})</span>{% endif %}
 {% endfor %}
 {% endfor %}
 
@@ -387,11 +390,11 @@ see [publications](/publications/) for the full list.
 
 ## Open Source
 
-{% assign sw = site.software | sort: "order" %}
-{% for project in sw %}{% if project.link %}{% assign href = project.link %}{% elsif project.repo %}{% assign href = project.repo %}{% else %}{% capture href %}/software/#{{ project.slug }}{% endcapture %}{% endif %}- [{{ project.title }}]({{ href }}) — {{ project.summary }}
+{% assign sw = site.projects | sort: "order" %}
+{% for project in sw %}{% if project.link %}{% assign href = project.link %}{% elsif project.repo %}{% assign href = project.repo %}{% else %}{% capture href %}/projects/#{{ project.slug }}{% endcapture %}{% endif %}- [{{ project.title }}]({{ href }}) — {{ project.summary }}
 {% endfor %}
 
-See [software](/software/) for the full descriptions and related work.
+See [projects](/projects/) for the full descriptions and related work.
 
 ## Languages
 
@@ -401,10 +404,16 @@ See [software](/software/) for the full descriptions and related work.
 
 ## Interests
 
-**Sports.** Rowing (athlete in a freshmen eight that practiced daily; coach of an
-eight that practiced five times a week), speed skating, running, cycling, hiking.
+**Sports.** Cycling and running, and for the past few years a lot of strength
+training: deadlifts and squats, mostly. As a student I rowed in a freshmen eight
+that trained daily, and coached an eight after that.
 
-**Travel.** In 2003 and 2004 I traveled around India, Nepal, and Tibet for 11
-months. In 2007 I cycled 5000 km from Amsterdam to Turkey in about two months. I
-still like to travel to remote places and try to go on a long cycling trip
-every year.
+**Travel.** I still take a long trip by bike most years. The two early big ones,
+eleven months through India, Nepal and Tibet in 2003, and leaving Amsterdam by
+bicycle in 2007 in the direction of Beijing, are preserved as
+[a travel archive](/reisblog/), written along the way, in Dutch.
+
+**Tinkering.** Fixing and improving things in and around the house, and
+software with no professional purpose at all: small tools and this website,
+whatever I happen to be curious about that week. Some of it ends up on my
+[projects](/projects/) page.
